@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-primary: #123B75;
+  --color-brand-primary-dark: #0D2B57;
+  --color-brand-accent: #1769AA;
+  --color-brand-light: #EAF3FC;
+  --color-brand-tint: #F4F8FD;
+  --color-brand-ink: #14243A;
+  --color-brand-muted: #4A5F78;
+  --color-brand-border: #D6E3F1;
+
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-bn-display: "Anek Bangla", "Hind Siliguri", system-ui, sans-serif;
+  --font-bn-sans: "Hind Siliguri", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    color: #14243A;
+    background-color: #FFFFFF;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    background-color: #FFFFFF;
+    color: #14243A;
+    overflow-x: hidden;
+  }
+
+  html[lang="bn"] body {
+    font-family: var(--font-bn-sans);
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4 {
+    font-family: var(--font-bn-display);
+    line-height: 1.28;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #1769AA;
+    outline-offset: 2px;
+  }
+}
+
+.reveal-up {
+  animation: revealUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal-up {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
